@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paras Sharma – Achievement Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@400;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #03050f;
+  --bg2: #070d1f;
+  --blue: #00c3ff;
+  --purple: #a855f7;
+  --cyan: #06ffd8;
+  --pink: #f72585;
+  --white: #e8f0ff;
+  --gray: #4a5568;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(0,195,255,0.15);
+  --glow-blue: 0 0 20px rgba(0,195,255,0.4), 0 0 60px rgba(0,195,255,0.1);
+  --glow-purple: 0 0 20px rgba(168,85,247,0.4), 0 0 60px rgba(168,85,247,0.1);
+  --glow-cyan: 0 0 15px rgba(6,255,216,0.5);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* CANVAS BACKGROUND */
+#bgCanvas {
+  position: fixed; top:0; left:0;
+  width:100%; height:100%;
+  z-index: 0;
+  opacity: 0.35;
+}
+
+/* GRID OVERLAY */
+body::before {
+  content:'';
+  position: fixed; inset:0;
+  background-image:
+    linear-gradient(rgba(0,195,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,195,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0;
+  z-index: 100;
+  padding: 18px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(3,5,15,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+.nav-logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 14px; font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.nav-links { display:flex; gap:32px; }
+.nav-links a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: rgba(232,240,255,0.6);
+  text-decoration: none; letter-spacing: 1px;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--cyan); }
+
+/* SECTIONS */
+section { position: relative; z-index: 2; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 120px 48px 80px;
+  text-align: center;
+}
+.hero-inner { max-width: 800px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 18px;
+  background: rgba(0,195,255,0.08);
+  border: 1px solid rgba(0,195,255,0.25);
+  border-radius: 50px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 2px;
+  color: var(--blue);
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-badge::before {
+  content:'';
+  width:6px; height:6px; border-radius:50%;
+  background: var(--cyan);
+  box-shadow: var(--glow-cyan);
+  animation: pulse 2s infinite;
+}
+
+.hero-name {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(42px, 8vw, 80px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 0%, var(--blue) 40%, var(--purple) 80%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: fadeUp 0.8s 0.15s ease both;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px; color: rgba(232,240,255,0.5);
+  letter-spacing: 2px; margin-bottom: 24px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.typed-wrapper {
+  font-size: 18px; color: var(--cyan);
+  font-family: 'JetBrains Mono', monospace;
+  min-height: 28px;
+  animation: fadeUp 0.8s 0.45s ease both;
+  margin-bottom: 40px;
+}
+#typed::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+}
+
+.hero-stats {
+  display: flex; justify-content: center; gap: 48px;
+  animation: fadeUp 0.8s 0.6s ease both;
+  margin-bottom: 48px;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 32px; font-weight: 700;
+  color: var(--blue);
+  text-shadow: var(--glow-blue);
+}
+.stat-label {
+  font-size: 11px; color: rgba(232,240,255,0.4);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.hero-cta {
+  display: inline-flex; gap: 16px;
+  animation: fadeUp 0.8s 0.75s ease both;
+}
+.btn {
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; letter-spacing: 1px;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer; border: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  color: #fff;
+  box-shadow: 0 0 30px rgba(0,195,255,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,195,255,0.5); }
+.btn-outline {
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid rgba(0,195,255,0.4);
+}
+.btn-outline:hover { background: rgba(0,195,255,0.08); border-color: var(--blue); }
+
+/* SCROLL INDICATOR */
+.scroll-hint {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: rgba(232,240,255,0.3);
+  letter-spacing: 2px;
+  animation: fadeIn 2s 1.5s ease both;
+}
+.scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--blue), transparent);
+  animation: scrollPulse 2s infinite;
+}
+
+/* ── SKILLS ── */
+#skills {
+  padding: 100px 48px;
+  max-width: 900px; margin: 0 auto;
+}
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--cyan);
+  letter-spacing: 4px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 700; margin-bottom: 48px;
+}
+
+.skills-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.skill-item {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px; padding: 20px 24px;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, transform 0.3s;
+}
+.skill-item:hover { border-color: rgba(0,195,255,0.4); transform: translateX(4px); }
+.skill-header { display:flex; justify-content:space-between; margin-bottom:12px; }
+.skill-name { font-size: 13px; font-weight: 600; letter-spacing: 1px; }
+.skill-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--cyan);
+}
+.skill-bar { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+.skill-fill {
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: 0 0 8px rgba(0,195,255,0.6);
+}
+
+/* ── CERTIFICATES ── */
+#certificates {
+  padding: 100px 48px;
+  max-width: 1200px; margin: 0 auto;
+}
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+}
+
+.cert-card {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 28px;
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.22,1,0.36,1);
+  cursor: default;
+}
+.cert-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0,195,255,0.05), rgba(168,85,247,0.05));
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.cert-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0,195,255,0.4);
+  box-shadow: var(--glow-blue);
+}
+.cert-card:hover::before { opacity: 1; }
+
+.cert-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 20px;
+  position: relative; z-index: 1;
+}
+.cert-org {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--cyan);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 8px;
+  position: relative; z-index: 1;
+}
+.cert-title {
+  font-size: 16px; font-weight: 700;
+  line-height: 1.3; margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+.cert-desc {
+  font-size: 12px; color: rgba(232,240,255,0.5);
+  line-height: 1.6; margin-bottom: 20px;
+  position: relative; z-index: 1;
+}
+.cert-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  position: relative; z-index: 1;
+}
+.tag {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.5px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(232,240,255,0.6);
+}
+
+.cert-corner {
+  position: absolute; top: 20px; right: 20px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  background: rgba(6,255,216,0.1);
+  border: 1px solid rgba(6,255,216,0.3);
+  color: var(--cyan);
+}
+
+/* ── TIMELINE ── */
+#timeline {
+  padding: 100px 48px;
+  max-width: 800px; margin: 0 auto;
+}
+
+.tl-track {
+  position: relative;
+  padding-left: 40px;
+}
+.tl-track::before {
+  content: '';
+  position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--blue), var(--purple), transparent);
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 40px;
+  opacity: 0; transform: translateX(-20px);
+  transition: all 0.6s ease;
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+
+.tl-dot {
+  position: absolute; left: -46px; top: 4px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid var(--bg);
+  box-shadow: var(--glow-cyan);
+}
+
+.tl-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--blue);
+  letter-spacing: 2px; margin-bottom: 6px;
+}
+.tl-event {
+  font-size: 16px; font-weight: 700; margin-bottom: 4px;
+}
+.tl-detail {
+  font-size: 12px; color: rgba(232,240,255,0.45);
+  line-height: 1.5;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 60px 48px;
+  text-align: center;
+  border-top: 1px solid var(--glass-border);
+  position: relative; z-index: 2;
+}
+.footer-name {
+  font-family: 'Orbitron', monospace;
+  font-size: 14px; color: var(--blue);
+  letter-spacing: 4px; margin-bottom: 8px;
+}
+.footer-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: rgba(232,240,255,0.3);
+  letter-spacing: 2px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(24px); }
+  to { opacity:1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes pulse {
+  0%,100% { opacity:1; } 50% { opacity:0.3; }
+}
+@keyframes blink {
+  0%,100% { opacity:1; } 50% { opacity:0; }
+}
+@keyframes scrollPulse {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity:1; transform: translateY(0); }
+
+/* COLOR VARIANTS for cert icons */
+.icon-blue { background: rgba(0,195,255,0.12); border: 1px solid rgba(0,195,255,0.25); }
+.icon-purple { background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.25); }
+.icon-green { background: rgba(6,255,150,0.12); border: 1px solid rgba(6,255,150,0.25); }
+.icon-orange { background: rgba(255,136,0,0.12); border: 1px solid rgba(255,136,0,0.25); }
+.icon-pink { background: rgba(247,37,133,0.12); border: 1px solid rgba(247,37,133,0.25); }
+.icon-cyan { background: rgba(6,255,216,0.12); border: 1px solid rgba(6,255,216,0.25); }
+
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  #hero { padding: 100px 24px 80px; }
+  .hero-stats { gap: 28px; }
+  #skills, #certificates, #timeline { padding: 80px 24px; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PS // Portfolio</div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#skills">Skills</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#timeline">Journey</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">MCA Student · AI/ML & Cybersecurity</div>
+    <h1 class="hero-name">PARAS<br>SHARMA</h1>
+    <p class="hero-title">GALGOTIAS UNIVERSITY · GREATER NOIDA</p>
+    <div class="typed-wrapper"><span id="typed"></span></div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" data-count="13">0</div>
+        <div class="stat-label">Certificates</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="7">0</div>
+        <div class="stat-label">Domains</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="3">0</div>
+        <div class="stat-label">Projects</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#certificates" class="btn btn-primary">View Certificates</a>
+      <a href="#skills" class="btn btn-outline">Explore Skills</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">// capabilities</p>
+  <h2 class="section-title reveal">Technical Skills</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">Python</span><span class="skill-pct">82%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">Cybersecurity</span><span class="skill-pct">75%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">AI / Machine Learning</span><span class="skill-pct">78%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="78"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">SQL & Databases</span><span class="skill-pct">80%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">HTML / Web Dev</span><span class="skill-pct">65%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">Problem Solving</span><span class="skill-pct">85%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <p class="section-label reveal">// achievements</p>
+  <h2 class="section-title reveal">Certificate Portfolio</h2>
+  <div class="certs-grid">
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-blue">🛡️</div>
+      <div class="cert-org">OPSWAT</div>
+      <div class="cert-title">Introduction to Critical Infrastructure Protection</div>
+      <div class="cert-desc">Cybersecurity certification focused on CIP standards, infrastructure defense, and enterprise security systems.</div>
+      <div class="cert-tags">
+        <span class="tag">CIP</span><span class="tag">Infrastructure Security</span><span class="tag">Enterprise</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-purple">🧠</div>
+      <div class="cert-org">Intel · Digital India</div>
+      <div class="cert-title">AI For All – AI Appreciate Certificate</div>
+      <div class="cert-desc">Awarded under the national AI education initiative by Intel, demonstrating understanding of AI applications and digital transformation.</div>
+      <div class="cert-tags">
+        <span class="tag">Artificial Intelligence</span><span class="tag">Digital India</span><span class="tag">Intel</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-cyan">⚡</div>
+      <div class="cert-org">Intel · Digital India</div>
+      <div class="cert-title">AI For All – AI Aware Certificate</div>
+      <div class="cert-desc">AI fundamentals and technology awareness milestone under the national AI For All program.</div>
+      <div class="cert-tags">
+        <span class="tag">AI Fundamentals</span><span class="tag">Future Skills</span><span class="tag">National Program</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-green">🍃</div>
+      <div class="cert-org">MongoDB University</div>
+      <div class="cert-title">Introduction to MongoDB for Students</div>
+      <div class="cert-desc">Certified in NoSQL database fundamentals, MongoDB data modeling, and backend data management concepts.</div>
+      <div class="cert-tags">
+        <span class="tag">NoSQL</span><span class="tag">MongoDB</span><span class="tag">Database</span><span class="tag">Backend</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-blue">🌐</div>
+      <div class="cert-org">Cisco Networking Academy</div>
+      <div class="cert-title">Introduction to Cybersecurity</div>
+      <div class="cert-desc">Comprehensive foundation in cyber threats, network protection, vulnerability assessment, and online safety practices.</div>
+      <div class="cert-tags">
+        <span class="tag">Network Security</span><span class="tag">Cyber Threats</span><span class="tag">Cisco</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-orange">🗄️</div>
+      <div class="cert-org">Oracle Academy</div>
+      <div class="cert-title">Database Programming with SQL</div>
+      <div class="cert-desc">Professional SQL and relational database programming certification covering queries, schemas, and structured data handling.</div>
+      <div class="cert-tags">
+        <span class="tag">SQL</span><span class="tag">Oracle</span><span class="tag">RDBMS</span><span class="tag">Data Engineering</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-blue">💻</div>
+      <div class="cert-org">Microsoft Philanthropies</div>
+      <div class="cert-title">CyberShikshaa – Cyber Security</div>
+      <div class="cert-desc">Participation in Microsoft's national cybersecurity education initiative focused on digital safety, cyber awareness, and security fundamentals.</div>
+      <div class="cert-tags">
+        <span class="tag">Microsoft</span><span class="tag">Cyber Awareness</span><span class="tag">Digital Safety</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-pink">🔐</div>
+      <div class="cert-org">Mastercard · Forage</div>
+      <div class="cert-title">Cybersecurity Analyst Job Simulation</div>
+      <div class="cert-desc">Hands-on enterprise simulation covering Identity & Access Management (IAM), security strategy assessment, and platform integration.</div>
+      <div class="cert-tags">
+        <span class="tag">IAM</span><span class="tag">SOC</span><span class="tag">Enterprise Security</span><span class="tag">Simulation</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-pink">⚠️</div>
+      <div class="cert-org">Forage · Job Simulation</div>
+      <div class="cert-title">Phishing & Cybersecurity Simulation</div>
+      <div class="cert-desc">Practical simulation focused on phishing email detection, threat identification, and security awareness analysis.</div>
+      <div class="cert-tags">
+        <span class="tag">Phishing Detection</span><span class="tag">Threat Analysis</span><span class="tag">Security Awareness</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-cyan">🛰️</div>
+      <div class="cert-org">ISRO</div>
+      <div class="cert-title">Geo-data Sharing & Cyber Security</div>
+      <div class="cert-desc">Registration and participation in ISRO's outreach program on geo-data sharing, remote sensing, and national-level cybersecurity initiatives.</div>
+      <div class="cert-tags">
+        <span class="tag">ISRO</span><span class="tag">Geo-data</span><span class="tag">Remote Sensing</span><span class="tag">Space Tech</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-purple">🐍</div>
+      <div class="cert-org">IBM Cognitive Class</div>
+      <div class="cert-title">Python 101 for Data Science</div>
+      <div class="cert-desc">IBM-certified foundation in Python programming, data science basics, and analytical computing skills.</div>
+      <div class="cert-tags">
+        <span class="tag">Python</span><span class="tag">Data Science</span><span class="tag">IBM</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-green">🌍</div>
+      <div class="cert-org">Simplilearn SkillUp</div>
+      <div class="cert-title">Introduction to HTML</div>
+      <div class="cert-desc">Frontend web development certification covering HTML fundamentals, web structure, and website development basics.</div>
+      <div class="cert-tags">
+        <span class="tag">HTML</span><span class="tag">Frontend</span><span class="tag">Web Dev</span>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-corner">✓</div>
+      <div class="cert-icon icon-orange">📊</div>
+      <div class="cert-org">NISM · SEBI</div>
+      <div class="cert-title">National Financial Literacy Quiz 2026</div>
+      <div class="cert-desc">Participation in the national-level financial literacy competition organized by NISM and SEBI, demonstrating multi-domain learning capability.</div>
+      <div class="cert-tags">
+        <span class="tag">NISM</span><span class="tag">SEBI</span><span class="tag">Finance</span><span class="tag">National Level</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <p class="section-label reveal">// progression</p>
+  <h2 class="section-title reveal">Learning Journey</h2>
+  <div class="tl-track">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2023</div>
+      <div class="tl-event">Foundation — Python & Web</div>
+      <div class="tl-detail">IBM Python 101 for Data Science · Simplilearn HTML · Started programming fundamentals at ITS Ghaziabad</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--purple)"></div>
+      <div class="tl-year">2024 Q1</div>
+      <div class="tl-event">Cybersecurity Foundations</div>
+      <div class="tl-detail">Cisco Introduction to Cybersecurity · Oracle SQL Programming · Microsoft CyberShikshaa · Building core security awareness</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--cyan)"></div>
+      <div class="tl-year">2024 Q3</div>
+      <div class="tl-event">Database & Backend Engineering</div>
+      <div class="tl-detail">MongoDB for Students · Advanced SQL concepts · Developed Hotel Management System in Java with MySQL/JDBC</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--pink)"></div>
+      <div class="tl-year">2025 Q1</div>
+      <div class="tl-event">Enterprise Security Simulations</div>
+      <div class="tl-detail">Mastercard Cybersecurity Analyst Simulation · Phishing Detection Simulation · Hands-on IAM & SOC experience</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--blue)"></div>
+      <div class="tl-year">2025 Q3</div>
+      <div class="tl-event">MCA + AI/ML Specialization Begins</div>
+      <div class="tl-detail">Joined Galgotias University MCA (AI/ML) · Intel AI For All x2 · OPSWAT Critical Infrastructure · ISRO Geo-data program</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--cyan); box-shadow: 0 0 20px var(--cyan)"></div>
+      <div class="tl-year">2026 →</div>
+      <div class="tl-event">AI & Data Engineering — Now</div>
+      <div class="tl-detail">Smart Student Life Optimizer (ML Project) · House Price Prediction · NISM-SEBI Financial Literacy · Targeting AI internship roles</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">PARAS SHARMA</div>
+  <div class="footer-sub">MCA (AI/ML) · Galgotias University · parascoc237@gmail.com</div>
+</footer>
+
+<script>
+// ── CANVAS PARTICLES ──
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = (Math.random() - 0.5) * 0.3;
+    this.r = Math.random() * 1.5 + 0.3;
+    this.alpha = Math.random() * 0.6 + 0.1;
+    this.color = Math.random() > 0.5 ? '#00c3ff' : '#a855f7';
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = this.alpha;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function drawConnections() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = '#00c3ff';
+        ctx.globalAlpha = (1 - dist/100) * 0.12;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.globalAlpha = 1;
+  drawConnections();
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ── TYPED EFFECT ──
+const phrases = [
+  'AI & ML Engineer',
+  'Cybersecurity Enthusiast',
+  'Python Developer',
+  'Data Science Explorer',
+  'MCA Student @ Galgotias'
+];
+let pi = 0, ci = 0, deleting = false;
+const typedEl = document.getElementById('typed');
+
+function typeLoop() {
+  const phrase = phrases[pi];
+  if (!deleting) {
+    typedEl.textContent = phrase.slice(0, ci + 1);
+    ci++;
+    if (ci === phrase.length) { deleting = true; setTimeout(typeLoop, 1800); return; }
+  } else {
+    typedEl.textContent = phrase.slice(0, ci - 1);
+    ci--;
+    if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(typeLoop, 400); return; }
+  }
+  setTimeout(typeLoop, deleting ? 40 : 70);
+}
+typeLoop();
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el, target) {
+  let cur = 0;
+  const step = () => {
+    cur += Math.ceil((target - cur) / 8);
+    if (cur >= target) { el.textContent = target; return; }
+    el.textContent = cur;
+    requestAnimationFrame(step);
+  };
+  step();
+}
+
+// ── SCROLL OBSERVER ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+
+      // Skill bars
+      if (entry.target.classList.contains('skills-grid')) {
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          const w = bar.dataset.width;
+          setTimeout(() => { bar.style.width = w + '%'; }, 200);
+        });
+      }
+
+      // Counters
+      entry.target.querySelectorAll('[data-count]').forEach(el => {
+        animateCounter(el, parseInt(el.dataset.count));
+      });
+
+      // Timeline items
+      if (entry.target.classList.contains('tl-item')) {
+        entry.target.classList.add('visible');
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .tl-item').forEach(el => observer.observe(el));
+
+// Stagger cert cards
+document.querySelectorAll('.cert-card').forEach((card, i) => {
+  card.style.transitionDelay = (i % 3) * 80 + 'ms';
+  observer.observe(card);
+});
+</script>
+</body>
+</html>
